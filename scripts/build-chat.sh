@@ -11,7 +11,7 @@ esac
 STAGE="$(mktemp -d "$ROOT/.local/chat-build.XXXXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "$STAGE/zai-chat"
-for file in VERSION build.sh chat.cpp chat.h main.cpp protocol.cpp protocol.h \
+for file in VERSION build.sh chat.cpp chat.h main.cpp postinst.sh protocol.cpp protocol.h \
     tests.cpp tests.pro zai-chat-app-manager.png zai-chat.desktop zai-chat.png zai-chat.pro; do
   cp "$ROOT/app/$file" "$STAGE/zai-chat/"
 done

@@ -52,6 +52,7 @@ CONTROL
   printf '%s\n' 'Maemo-Icon-26:'
   cat runtime/zai-chat-app-manager.b64
 } >> "$package/DEBIAN/control"
+install -m 755 postinst.sh "$package/DEBIAN/postinst"
 chmod 755 "$package/DEBIAN"
 fakeroot /bin/sh -c 'chown -R 0:0 "$1" && dpkg-deb --build "$1" "$2"' \
   sh "$package" "zai-chat_${version}_${arch}.deb"
