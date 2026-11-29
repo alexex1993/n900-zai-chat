@@ -206,7 +206,7 @@ bool validKey(const QByteArray &key)
 QString exportChat(const Chat &chat, const QString &location)
 {
     QDir directory(location);
-    if (!directory.exists() || !directory.mkpath("N900 Chat") || !directory.cd("N900 Chat"))
+    if (!directory.exists() || !directory.mkpath("Zai Chat") || !directory.cd("Zai Chat"))
         return QString();
 
     QString transcript;

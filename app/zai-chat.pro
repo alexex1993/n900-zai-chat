@@ -1,5 +1,5 @@
 TEMPLATE = app
-TARGET = mobile-chat
+TARGET = zai-chat
 QT += core gui script
 CONFIG += release
 CONFIG -= debug

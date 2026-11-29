@@ -10,14 +10,16 @@ esac
 
 STAGE="$(mktemp -d "$ROOT/.local/chat-build.XXXXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
-mkdir -p "$STAGE/mobile-chat"
-for file in VERSION build.sh chat.cpp chat.h icon.png main.cpp mobile-chat.desktop \
-    mobile-chat.pro protocol.cpp protocol.h tests.cpp tests.pro; do
-  cp "$ROOT/app/$file" "$STAGE/mobile-chat/"
+mkdir -p "$STAGE/zai-chat"
+for file in VERSION build.sh chat.cpp chat.h main.cpp protocol.cpp protocol.h \
+    tests.cpp tests.pro zai-chat-app-manager.png zai-chat.desktop zai-chat.png zai-chat.pro; do
+  cp "$ROOT/app/$file" "$STAGE/zai-chat/"
 done
-"$ROOT/scripts/stage-chat-runtime.sh" "$STAGE/mobile-chat/runtime"
+"$ROOT/scripts/stage-chat-runtime.sh" "$STAGE/zai-chat/runtime"
+base64 < "$STAGE/zai-chat/zai-chat-app-manager.png" | sed 's/^/ /' \
+  > "$STAGE/zai-chat/runtime/zai-chat-app-manager.b64"
 
-tar --format ustar -C "$STAGE" -cf - mobile-chat | \
+tar --format ustar -C "$STAGE" -cf - zai-chat | \
   "$ROOT/scripts/ssh.sh" "mkdir -p '$SDK_STAGE_ROOT' && tar -m -C '$SDK_STAGE_ROOT' -xf -"
 "$ROOT/scripts/ssh.sh" "bash -s -- '$TARGET' '$SDK_PROJECT'" <<'GUEST'
 set -eu
@@ -32,7 +34,7 @@ fi
 /scratchbox/login -d "$2" ./build.sh
 GUEST
 
-PACKAGE="mobile-chat_${APP_VERSION}_${ARCH}.deb"
-"$ROOT/scripts/ssh.sh" "cat '$SDK_STAGE_ROOT/mobile-chat/$PACKAGE'" > "$STAGE/$PACKAGE"
+PACKAGE="zai-chat_${APP_VERSION}_${ARCH}.deb"
+"$ROOT/scripts/ssh.sh" "cat '$SDK_STAGE_ROOT/zai-chat/$PACKAGE'" > "$STAGE/$PACKAGE"
 mv "$STAGE/$PACKAGE" "$ROOT/dist/$PACKAGE"
 echo "Built: $ROOT/dist/$PACKAGE"

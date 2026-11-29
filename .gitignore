@@ -7,7 +7,7 @@ dist/
 /app/*.o
 /app/*.moc
 /app/moc_*.cpp
-/app/mobile-chat
+/app/zai-chat
 /app/chat-tests
 /app/package-*/
 /app/*.deb

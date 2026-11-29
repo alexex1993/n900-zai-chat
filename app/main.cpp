@@ -207,7 +207,7 @@ ChatWindow::ChatWindow()
       busy(false), loading(false)
 {
     setWindowTitle(AppName);
-    setWindowIcon(QIcon(QApplication::applicationDirPath() + "/icon.png"));
+    setWindowIcon(QIcon(QApplication::applicationDirPath() + "/zai-chat.png"));
     setObjectName("ChatWindow");
     setMinimumSize(530, 285);
     QVBoxLayout *root = new QVBoxLayout(this);

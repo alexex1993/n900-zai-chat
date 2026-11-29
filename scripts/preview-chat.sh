@@ -6,7 +6,7 @@ set -eu
 if [ "$(/scratchbox/login sb-conf current)" != FREMANTLE_X86 ]; then
   /scratchbox/login sb-conf select FREMANTLE_X86
 fi
-binary="$1/package-i386/opt/mobile-chat/mobile-chat"
+binary="$1/package-i386/opt/zai-chat/zai-chat"
 test -x "/scratchbox/users/maemo$binary" || {
   echo 'Build the SDK package with ./scripts/build-chat.sh FREMANTLE_X86 first.' >&2
   exit 1

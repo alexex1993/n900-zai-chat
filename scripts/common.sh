@@ -7,7 +7,7 @@ APP_VERSION="$(cat "$ROOT/app/VERSION")"
 SDK_HOST="maemo@${MAEMO_SDK_HOST:-127.0.0.1}"
 SDK_KEY="${MAEMO_SDK_SSH_KEY:-$ROOT/.local/id_rsa}"
 SDK_PROJECTS=/home/maemo/projects/n900-zai-chat
-SDK_PROJECT="$SDK_PROJECTS/mobile-chat"
+SDK_PROJECT="$SDK_PROJECTS/zai-chat"
 SDK_STAGE_ROOT="/scratchbox/users/maemo$SDK_PROJECTS"
 SDK_CONNECTION_OPTIONS=(-p "${MAEMO_SDK_PORT:-2222}" -o HostKeyAlgorithms=+ssh-rsa
   -o PubkeyAcceptedAlgorithms=+ssh-rsa

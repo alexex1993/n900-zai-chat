@@ -126,7 +126,7 @@ void testStorage()
           && !exported.contains(reopened.draft.toUtf8()), "TXT format excludes drafts");
     QFile::remove(first);
     QFile::remove(second);
-    QDir::home().rmdir("N900 Chat");
+    QDir::home().rmdir("Zai Chat");
     check(writePrivateFile(path, "bogus") && !loadChat(path, reopened), "malformed records are rejected");
     QFile::remove(path);
     check(validKey("dummy12345678.dummy") && !validKey("dummy12345678\r\nHeader"),
