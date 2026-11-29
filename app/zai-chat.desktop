@@ -4,6 +4,7 @@ Type=Application
 Name=Zai Chat
 Comment=Text chat with Z.AI
 Exec=/opt/zai-chat/zai-chat
-Icon=/usr/share/icons/hicolor/64x64/apps/zai-chat.png
+# Stock Fremantle resolves launcher icons through the GTK icon theme.
+Icon=zai-chat
 Terminal=false
 Categories=Network;
