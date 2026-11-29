@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+.local/
+dist/
+/app/Makefile*
+/app/*.o
+/app/*.moc
+/app/moc_*.cpp
+/app/mobile-chat
+/app/chat-tests
+/app/package-*/
+/app/*.deb
+/app/runtime/
